@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; connect-src 'none'">
+  <title>Juniper Room — Fictional estimate journey</title>
+  <style>
+    :root { color-scheme: light; --ink:#162f32; --teal:#36766d; --pale:#e0eee8; --apricot:#f6b28c; --paper:#fffaf1; --line:#bdccc1; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font: 16px/1.55 system-ui, sans-serif; }
+    [hidden] { display:none !important; }
+    button, input, textarea, select { font:inherit; }
+    button, a { cursor:pointer; }
+    :focus-visible { outline:3px solid #b34b24; outline-offset:4px; }
+    .demo-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px max(20px, calc((100vw - 1120px)/2)); background:var(--ink); color:white; font-size:13px; }
+    .demo-bar strong { letter-spacing:.13em; }
+    .demo-bar label { display:flex; align-items:center; gap:10px; }
+    .demo-bar select { border:1px solid #94b4aa; border-radius:5px; padding:5px 25px 5px 8px; background:var(--paper); color:var(--ink); }
+    .shell { width:min(1120px, calc(100% - 40px)); margin:auto; }
+    header { border-bottom:1px solid var(--line); }
+    .header-row { min-height:84px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .brand { font-family:Georgia, serif; font-size:clamp(24px, 3vw, 37px); letter-spacing:-.06em; line-height:1; }
+    .brand small { display:block; margin-top:6px; font:600 10px/1.2 system-ui, sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+    .action { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 19px; border:1px solid var(--ink); border-radius:6px; background:var(--ink); color:white; font-weight:650; text-decoration:none; text-align:center; }
+    .action:hover { background:var(--teal); }
+    .secondary { background:transparent; color:var(--ink); }
+    .secondary:hover { background:var(--pale); }
+    main { padding:clamp(30px, 6vw, 82px) 0; min-height:62vh; }
+    .hero { display:grid; grid-template-columns:1fr 1.15fr; align-items:center; gap:clamp(24px,5vw,72px); }
+    .eyebrow { font-size:12px; font-weight:750; letter-spacing:.17em; text-transform:uppercase; color:#306258; }
+    h1, h2 { font-family:Georgia, serif; font-weight:400; letter-spacing:-.045em; line-height:1.09; margin:10px 0 18px; }
+    h1 { font-size:clamp(40px, 5.9vw, 78px); }
+    h2 { font-size:clamp(32px, 4.4vw, 57px); }
+    p { margin:0 0 20px; }
+    .intro { font-size:clamp(17px, 1.6vw, 20px); max-width:42ch; color:#345453; }
+    figure { margin:0; }
+    .art { display:block; width:100%; height:auto; border-radius:12px; background:#e6dac8; }
+    figcaption { margin-top:10px; color:#45615d; font-size:13px; }
+    .card { margin-top:36px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--pale); display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .card p { margin:0; }
+    .card strong { display:block; font:400 26px/1.2 Georgia,serif; margin-bottom:4px; }
+    .form-panel { max-width:620px; margin:auto; padding:clamp(20px,4vw,40px); border:1px solid var(--line); border-radius:12px; background:white; }
+    .field { margin:18px 0; }
+    .field label { display:block; font-weight:650; margin-bottom:5px; }
+    .field input, .field textarea { width:100%; border:1px solid #759189; border-radius:5px; padding:10px; color:var(--ink); background:white; }
+    .field textarea { min-height:110px; resize:vertical; }
+    .hint { font-size:14px; color:#45615d; margin:4px 0 0; }
+    .error { color:#a02318; font-size:14px; margin:4px 0 0; }
+    [aria-invalid="true"] { border-color:#a02318 !important; }
+    .notice { border-left:4px solid var(--teal); padding:12px 16px; background:var(--pale); margin:16px 0; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    footer { border-top:1px solid var(--line); }
+    .footer-row { min-height:92px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:16px 0; }
+    .footer-note { color:#45615d; font-size:14px; }
+    @media (max-width:639px) {
+      .header-row { min-height:72px; padding:12px 0; }
+      .hero { grid-template-columns:1fr; gap:22px; }
+      .card { flex-direction:column; align-items:flex-start; }
+      .action { padding:9px 13px; }
+      .before #footer-estimate { display:none; }
+      main { padding:28px 0; }
+    }
+  </style>
+</head>
+<body class="before">
+  <div class="demo-bar">
+    <strong>FICTIONAL DEMO</strong>
+    <label for="version">Test version
+      <select id="version"><option value="before">Before</option><option value="after">After</option></select>
+    </label>
+  </div>
+  <noscript>This offline exercise needs JavaScript to switch views. No data is sent.</noscript>
+  <header>
+    <div class="shell header-row">
+      <div class="brand">Juniper Room<small>Interior painting studio</small></div>
+      <button class="action secondary" id="header-estimate" type="button">Get an estimate</button>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="project-view" aria-labelledby="project-title">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Project study · Living room</div>
+          <h1 id="project-title" tabindex="-1">A quieter shade of green</h1>
+          <p class="intro">A fictional living room refresh with soft mineral walls, crisp trim and a warm afternoon glow.</p>
+          <button class="action" id="project-estimate" type="button">Get an estimate for this project</button>
+        </div>
+        <figure>
+          <svg class="art" viewBox="0 0 600 430" role="img" aria-labelledby="art-title">
+            <title id="art-title">Illustration of a sage green living room with a sofa, window and potted plant</title>
+            <rect width="600" height="430" fill="#d5e2d4"/>
+            <path d="M0 320H600V430H0Z" fill="#c89e79"/>
+            <path d="M0 319H600V330H0Z" fill="#f9e8ce"/>
+            <path d="M0 370L600 351M0 413L600 387" stroke="#af8564" stroke-width="2" opacity=".65"/>
+            <rect x="352" y="30" width="192" height="186" rx="3" fill="#f7ecd8"/>
+            <rect x="363" y="41" width="170" height="164" fill="#accac2"/>
+            <path d="M363 154Q410 100 449 141T533 117V205H363Z" fill="#719b83"/>
+            <path d="M448 41V205M363 119H533" stroke="#f7ecd8" stroke-width="9"/>
+            <path d="M352 216L265 319H447L544 216Z" fill="#f6dfb8" opacity=".45"/>
+            <rect x="55" y="53" width="110" height="94" rx="2" fill="#684d3d"/>
+            <rect x="63" y="61" width="94" height="78" fill="#f6e4c8"/>
+            <circle cx="124" cy="86" r="13" fill="#e29b71"/>
+            <path d="M66 128Q91 87 115 115T155 98V137H66Z" fill="#568379"/>
+            <path d="M65 329L59 351M311 329L317 351" stroke="#5b4538" stroke-width="10" stroke-linecap="round"/>
+            <rect x="54" y="219" width="273" height="103" rx="17" fill="#669486"/>
+            <rect x="66" y="237" width="248" height="59" rx="11" fill="#78a797"/>
+            <path d="M186 237V295" stroke="#548478" stroke-width="3"/>
+            <rect x="43" y="266" width="34" height="59" rx="11" fill="#558578"/>
+            <rect x="304" y="266" width="34" height="59" rx="11" fill="#558578"/>
+            <rect x="85" y="246" width="39" height="38" rx="7" transform="rotate(-9 104 265)" fill="#f1b18c"/>
+            <path d="M494 308L503 358H538L548 308Z" fill="#a25e42"/>
+            <path d="M520 309V232M520 285Q484 270 490 246Q514 248 520 285M520 265Q546 230 557 247Q549 266 520 276M520 247Q505 220 514 210Q529 223 520 247" fill="#3d745e" stroke="#3d745e" stroke-width="3"/>
+          </svg>
+          <figcaption>Juniper Room · Original fictional interior illustration</figcaption>
+        </figure>
+      </div>
+      <div class="card">
+        <p><strong>Planning a room refresh?</strong>Tell us about your space and the finish you have in mind.</p>
+        <span class="footer-note">Estimate requests are simulated.</span>
+      </div>
+    </section>
+    <section id="overview-view" hidden aria-labelledby="overview-title">
+      <div class="form-panel">
+        <div class="eyebrow">Studio overview</div>
+        <h2 id="overview-title" tabindex="-1">Explore the studio</h2>
+        <p>Juniper Room plans interior painting projects for living spaces.</p>
+        <div class="actions">
+          <button class="action" id="overview-estimate" type="button">Get an estimate</button>
+          <button class="action secondary" data-back type="button">Back to project</button>
+        </div>
+      </div>
+    </section>
+    <section id="estimate-view" hidden aria-labelledby="estimate-title">
+      <div class="form-panel">
+        <div class="eyebrow">Estimate request</div>
+        <h2 id="estimate-title" tabindex="-1">Tell us about your room</h2>
+        <p class="hint">Use fictional details only. This exercise keeps everything in the page.</p>
+        <form id="estimate-form" method="dialog" novalidate>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" type="email" required autocomplete="off" aria-describedby="email-error">
+            <p class="error" id="email-error" hidden>Enter a valid email address.</p>
+          </div>
+          <div class="field">
+            <label for="note">Project note</label>
+            <textarea id="note" required maxlength="1000" autocomplete="off" aria-describedby="note-error"></textarea>
+            <p class="error" id="note-error" hidden>Describe the room or painting work.</p>
+          </div>
+          <div class="actions">
+            <button class="action" type="submit">Simulate request</button>
+          </div>
+        </form>
+        <div id="confirmation" class="notice" role="status" hidden>Simulation complete. No request was sent.</div>
+        <button class="action secondary" data-back type="button">Back to project</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-row">
+      <span class="footer-note">Juniper Room · Fictional studio</span>
+      <span class="footer-note">Interior painting · Project study</span>
+      <button class="action secondary" id="footer-estimate" type="button">Request an estimate</button>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const views = ['project', 'overview', 'estimate'];
+      const form = byId('estimate-form');
+      const email = byId('email');
+      const note = byId('note');
+      const confirmation = byId('confirmation');
+      function clearForm() {
+        form.reset();
+        form.hidden = false;
+        confirmation.hidden = true;
+        for (const field of [email, note]) {
+          field.removeAttribute('aria-invalid');
+          byId(field.id + '-error').hidden = true;
+        }
+      }
+      function show(view) {
+        if (!views.includes(view)) view = 'project';
+        clearForm();
+        for (const name of views) byId(name + '-view').hidden = name !== view;
+        byId(view + '-title').focus();
+      }
+      byId('header-estimate').addEventListener('click', () => show('estimate'));
+      byId('project-estimate').addEventListener('click', () => {
+        show(byId('version').value === 'before' ? 'overview' : 'estimate');
+      });
+      byId('footer-estimate').addEventListener('click', () => show('estimate'));
+      byId('overview-estimate').addEventListener('click', () => show('estimate'));
+      document.querySelectorAll('[data-back]').forEach(button => button.addEventListener('click', () => show('project')));
+      byId('version').addEventListener('change', event => {
+        document.body.classList.toggle('before', event.target.value === 'before');
+        show('project');
+        byId('version').focus();
+      });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const checks = [[email, email.value.trim() !== '' && email.validity.valid], [note, note.value.trim() !== '']];
+        let firstInvalid;
+        for (const [field, valid] of checks) {
+          byId(field.id + '-error').hidden = valid;
+          if (valid) field.removeAttribute('aria-invalid');
+          else { field.setAttribute('aria-invalid', 'true'); firstInvalid ||= field; }
+        }
+        if (firstInvalid) { firstInvalid.focus(); return; }
+        form.reset();
+        form.hidden = true;
+        confirmation.hidden = false;
+        confirmation.setAttribute('tabindex', '-1');
+        confirmation.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
