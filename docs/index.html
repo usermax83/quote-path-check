@@ -14,11 +14,20 @@
     button, a { cursor:pointer; }
     :focus-visible { outline:3px solid #b34b24; outline-offset:4px; }
     .demo-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px max(20px, calc((100vw - 1120px)/2)); background:var(--ink); color:white; font-size:13px; }
-    .demo-bar strong { letter-spacing:.13em; }
+    .demo-bar strong { letter-spacing:.04em; }
     .demo-bar label { display:flex; align-items:center; gap:10px; }
     .demo-bar select { border:1px solid #94b4aa; border-radius:5px; padding:5px 25px 5px 8px; background:var(--paper); color:var(--ink); }
     .demo-bar a { color:var(--paper); text-underline-offset:.22em; padding-block:10px; font-weight:650; }
     .demo-bar a:focus-visible { outline-color:var(--apricot); }
+    .demo-bar .check-link { color:var(--apricot); }
+    .site-check { background:var(--ink); color:var(--paper); padding:32px 0; }
+    .site-check .shell { display:flex; align-items:center; gap:20px 40px; flex-wrap:wrap; }
+    .site-check .scope { flex:1 1 34rem; }
+    .site-check h2 { font-size:clamp(26px,3vw,36px); margin:0 0 12px; }
+    .site-check p { max-width:68ch; margin:0; }
+    .site-check .terms { margin-top:8px; font-size:14px; color:var(--pale); }
+    .site-check a { display:inline-block; padding:12px 18px; background:var(--apricot); color:var(--ink); font-weight:650; border-radius:6px; text-underline-offset:.2em; }
+    .site-check a:focus-visible { outline-color:white; }
     .shell { width:min(1120px, calc(100% - 40px)); margin:auto; }
     header { border-bottom:1px solid var(--line); }
     .header-row { min-height:84px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
@@ -72,6 +81,7 @@
       <select id="version"><option value="before">Before</option><option value="after">After</option></select>
     </label>
     <a href="https://github.com/usermax83/quote-path-check/blob/main/README.md" rel="noreferrer">Test steps and report</a>
+    <a class="check-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdBUMhstVC1gKmJUP10W-483tx7zSbwtMHOUyTbP5qHOlCodg/viewform" rel="noreferrer">Ask about a US$85 site check</a>
   </aside>
   <noscript>This exercise needs JavaScript to switch views. No form data is sent.</noscript>
   <header>
@@ -166,6 +176,16 @@
       <button class="action secondary" id="footer-estimate" type="button">Request an estimate</button>
     </div>
   </footer>
+  <aside class="site-check" aria-labelledby="check-title">
+    <div class="shell">
+      <div class="scope">
+        <h2 id="check-title">Can customers reach your form in one click?</h2>
+        <p>For US$85, we follow the links to one quote or contact form from up to five public pages on your site at phone and desktop widths. You get steps to reproduce each problem, suggested fixes and one retest after your changes.</p>
+        <p class="terms">We stop at the form. Asking is free. Share a public URL and reply email in Google Forms. We use Codex to review requests and run checks.</p>
+      </div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdBUMhstVC1gKmJUP10W-483tx7zSbwtMHOUyTbP5qHOlCodg/viewform" rel="noreferrer">Ask about your site</a>
+    </div>
+  </aside>
   <script>
     (() => {
       const byId = id => document.getElementById(id);
