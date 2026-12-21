@@ -17,6 +17,8 @@
     .demo-bar strong { letter-spacing:.13em; }
     .demo-bar label { display:flex; align-items:center; gap:10px; }
     .demo-bar select { border:1px solid #94b4aa; border-radius:5px; padding:5px 25px 5px 8px; background:var(--paper); color:var(--ink); }
+    .demo-bar a { color:var(--paper); text-underline-offset:.22em; padding-block:10px; font-weight:650; }
+    .demo-bar a:focus-visible { outline-color:var(--apricot); }
     .shell { width:min(1120px, calc(100% - 40px)); margin:auto; }
     header { border-bottom:1px solid var(--line); }
     .header-row { min-height:84px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
@@ -64,12 +66,13 @@
   </style>
 </head>
 <body class="before">
-  <div class="demo-bar">
+  <aside class="demo-bar" aria-label="Testing exercise">
     <strong>Fictional demo · Try the project button in both versions</strong>
     <label for="version">Test version
       <select id="version"><option value="before">Before</option><option value="after">After</option></select>
     </label>
-  </div>
+    <a href="https://github.com/usermax83/quote-path-check/blob/main/README.md" rel="noreferrer">Test steps and report</a>
+  </aside>
   <noscript>This exercise needs JavaScript to switch views. No form data is sent.</noscript>
   <header>
     <div class="shell header-row">
